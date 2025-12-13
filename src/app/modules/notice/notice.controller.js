@@ -34,9 +34,38 @@ const createNotice = async (req, res, next) => {
   }
 };
 
-
+const getSingleNotice = async (req, res, next) => {
+ try {
+  const {id} = req.params
+    const result = await noticeService.SingleGetNotice(id) ;
+    res.status(200).json({
+      success: true,
+      massage: " get single notice successfully",
+      data: result,
+    });
+  } catch (err) {
+    next(err)
+  }
+};
+const updateNotice = async (req, res, next) => {
+ try {
+  const {id} = req.params
+   const payload = req.body;
+   console.log(id, payload)
+    const result = await noticeService.updateNotice(id, payload) ;
+    res.status(200).json({
+      success: true,
+      massage: " update notice successfully",
+      data: result,
+    });
+  } catch (err) {
+    next(err)
+  }
+};
 
 export const noticeController ={
   createNotice,
-  getNotices
+  getNotices,
+  getSingleNotice,
+  updateNotice
 }

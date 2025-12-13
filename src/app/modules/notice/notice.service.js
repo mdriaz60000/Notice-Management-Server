@@ -63,8 +63,23 @@ const getNotice = async (queryParams) => {
   };
 };
 
+const SingleGetNotice = async(id) =>{
+    const result = await noticeModel.findById({_id:id})
+    return result
+}
+const updateNotice = async(id, payload) =>{
+  
+    const result = await noticeModel.updateOne(
+      {_id:id}, 
+       { $set: payload }
+    )
+    return result
+}
+
 
 export const noticeService ={
     createNotice,
-    getNotice
+    getNotice,
+    SingleGetNotice,
+    updateNotice
 }

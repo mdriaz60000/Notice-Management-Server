@@ -52,8 +52,8 @@ const noticeSchema = new Schema(
     status: {
       type: String,
       enum: ["Published", "Unpublished", "Draft"],
-      default: "Draft",
-      set: (v) => v.charAt(0).toUpperCase() + v.slice(1).toLowerCase(),
+      default: null,
+   
     },
     attachments: [
       {

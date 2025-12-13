@@ -7,8 +7,9 @@ const router = express.Router();
 
 router.post("/create-notice", noticeController.createNotice );
 router.get("/notice", noticeController.getNotices);
-// router.get("/:id", getNoticeById);
-// router.put("/:id", updateNotice);
-// router.delete("/:id", deleteNotice);
+router.get("/notice/:id", noticeController.getSingleNotice);
+router.put("/notice/:id", noticeController.updateNotice);
+
+
 
 export const noticeRoutes = router

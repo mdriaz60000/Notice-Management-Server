@@ -80,6 +80,8 @@ DATABASE_URL=mongodb+srv://notice-management:Co5w6mAcWcE3il5i@cluster0.c6fbz7w.m
 
 - **POST** `/api/v1/create-notice` - Create a new notice
 - **GET** `/api/v1/notice` - Get all notices
+- **GET Single** `/api/v1/notice/id` - Get Single notices
+- **UPDATE** `/api/v1/notice/id`, body:`{"status": "Unpublished"/"Published"}` - Update notices
 
 ## Project Structure
 
